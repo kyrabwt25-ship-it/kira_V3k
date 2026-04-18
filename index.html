@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>نامليس | منظمة الظل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #03060a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* خلفية غامضة */
+        .background-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.pexels.com/photos/957061/pexels-photo-957061.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.18;
+            z-index: 0;
+            pointer-events: none;
+            animation: slowZoom 45s infinite alternate;
+            filter: grayscale(0.6) contrast(1.2);
+        }
+
+        @keyframes slowZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .fog-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(20,40,70,0.2), transparent 70%);
+            z-index: 1;
+            pointer-events: none;
+            animation: fogMove 18s infinite alternate;
+        }
+
+        @keyframes fogMove {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 0.6; transform: scale(1.05); }
+        }
+
+        /* الحاوية الرئيسية مع شريط متوهج */
+        .container {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(2, 8, 15, 0.75);
+            backdrop-filter: blur(30px);
+            border-radius: 60px 10px 60px 10px;
+            padding: 50px 40px;
+            margin: 40px 0;
+            position: relative;
+            z-index: 20;
+            border: 1px solid #a0b0c0;
+            box-shadow: 0 0 0 2px #6a7a8a, 
+                        0 0 0 6px rgba(100, 120, 140, 0.2), 
+                        0 0 30px #5a7a9a,
+                        0 40px 100px black;
+            animation: glowPulse 4s infinite alternate, fadeInUp 1.5s;
+            overflow: hidden;
+        }
+
+        @keyframes glowPulse {
+            0% { box-shadow: 0 0 0 2px #6a7a8a, 0 0 0 6px rgba(100, 120, 140, 0.2), 0 0 20px #5a7a9a, 0 40px 100px black; }
+            100% { box-shadow: 0 0 0 2px #a0b0c0, 0 0 0 10px rgba(160, 180, 200, 0.3), 0 0 40px #8ab0d0, 0 40px 100px black; }
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, transparent 30%, rgba(192,192,192,0.08), transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+            border-radius: 62px 12px 62px 12px;
+        }
+
+        /* توقيع المنظمة */
+        .org-signature {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 3px double #8a9aaa;
+            position: relative;
+        }
+
+        .org-signature::before,
+        .org-signature::after {
+            content: "⛓️";
+            font-size: 2rem;
+            color: #9aabbb;
+            position: absolute;
+            top: -15px;
+            opacity: 0.8;
+        }
+        .org-signature::before { left: 10px; }
+        .org-signature::after { right: 10px; }
+
+        .signature-text {
+            font-size: 4rem;
+            font-weight: 900;
+            font-family: 'Amiri', 'Playfair Display', serif;
+            letter-spacing: 12px;
+            background: linear-gradient(135deg, #b0b0b0, #e0e0e0, #707070);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px #6a8a9a;
+            display: inline-block;
+            padding: 10px 30px;
+        }
+
+        .signature-sub {
+            font-size: 1.6rem;
+            color: #b0b0b0;
+            margin-top: 10px;
+            letter-spacing: 8px;
+            font-style: italic;
+        }
+
+        .section-title {
+            color: #c0c8d0;
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 2px dashed #7a8a9a;
+            padding-bottom: 15px;
+            font-family: 'Amiri', serif;
+        }
+
+        /* بطاقات الزرافين - 4 أعمدة */
+        .leaders-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .leader-card {
+            background: rgba(5, 15, 25, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 40px 5px 40px 5px;
+            padding: 25px 20px;
+            box-shadow: 0 0 0 2px #6a7a8a, 0 0 0 5px rgba(100,120,140,0.3), 0 20px 50px black;
+            border: 1px solid #a0b0c0;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 0 3px #c0c0c0, 0 0 0 8px rgba(192,192,192,0.4), 0 30px 60px black;
+        }
+
+        .leader-card::after {
+            content: "⌘";
+            font-size: 2.2rem;
+            color: #5a6a7a;
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0a1420;
+            padding: 0 15px;
+            border-radius: 30px;
+            opacity: 0.7;
+        }
+
+        .leader-img {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            border: 4px solid #8a9aaa;
+            box-shadow: 0 0 35px #3a4a5a;
+            overflow: hidden;
+            filter: grayscale(0.3) contrast(1.1);
+        }
+
+        .leader-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .leader-name {
+            font-size: 1.8rem;
+            color: #d0d8e0;
+            margin-bottom: 5px;
+            font-family: 'Amiri', serif;
+        }
+
+        .leader-title {
+            font-size: 1.1rem;
+            color: #a0b0c0;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .leader-desc {
+            color: #b0b8c0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            padding: 0 5px;
+            border-top: 1px dashed #7a8a9a;
+            padding-top: 12px;
+        }
+
+        /* قسم الانضمام */
+        .join-section {
+            margin: 50px 0;
+            padding: 35px;
+            background: rgba(0,0,0,0.4);
+            border-radius: 50px 10px 50px 10px;
+            border: 2px solid #7a8a9a;
+            text-align: center;
+            box-shadow: inset 0 0 30px #0a1420, 0 20px 40px black;
+        }
+
+        .join-section h2 {
+            color: #d0d8e0;
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+        }
+
+        .join-section p {
+            color: #b0b8c0;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(to bottom, #c0c0c0, #707070);
+            color: #0a1520;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #3a4a5a, 0 10px 20px black;
+            border: 1px solid #e0e0e0;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.1s;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(to bottom, #25d366, #128C7E);
+            color: white;
+            box-shadow: 0 6px 0 #075E54, 0 10px 20px black;
+            border: 1px solid #a0e0b0;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #3a4a5a, 0 15px 25px black;
+        }
+
+        .btn-whatsapp:hover {
+            box-shadow: 0 9px 0 #075E54, 0 15px 25px black;
+            background: linear-gradient(to bottom, #2ecc71, #1a9e7a);
+        }
+
+        /* قسم الشكاوى */
+        .complaints-section {
+            margin-top: 50px;
+            background: rgba(5, 15, 25, 0.9);
+            backdrop-filter: blur(25px);
+            border-radius: 60px 10px 60px 10px;
+            padding: 40px 35px;
+            border: 2px solid #7a8a9a;
+            box-shadow: 0 0 0 4px rgba(100,120,140,0.2), 0 30px 60px black;
+        }
+
+        .complaints-title {
+            color: #d0d8e0;
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            font-family: 'Amiri', serif;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            color: #c0c8d0;
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 20px;
+            background: #0a1420;
+            border: 2px solid #4a5a6a;
+            border-radius: 40px;
+            color: #e0e8f0;
+            font-size: 1.1rem;
+            outline: none;
+            transition: 0.3s;
+            box-shadow: inset 0 5px 15px black;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #a0b0c0;
+            box-shadow: 0 0 30px #6a7a8a, inset 0 0 10px black;
+        }
+
+        .btn-send {
+            background: #6a2a2a;
+            color: white;
+            border: none;
+            padding: 20px 30px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #3a1515, 0 15px 30px black;
+            width: 100%;
+            border: 2px solid #a06060;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        #formStatus {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            text-align: center;
+            color: #a0b0c0;
+            font-size: 1.2rem;
+            border-top: 2px solid #6a7a8a;
+            padding-top: 25px;
+            letter-spacing: 3px;
+        }
+
+        /* تجاوب مع الأجهزة اللوحية */
+        @media screen and (max-width: 1000px) {
+            .leaders-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* تجاوب مع الهاتف */
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 30px 20px;
+                border-radius: 40px 5px 40px 5px;
+                margin: 20px 0;
+            }
+
+            .signature-text {
+                font-size: 2.5rem;
+                letter-spacing: 6px;
+            }
+            .signature-sub {
+                font-size: 1.2rem;
+                letter-spacing: 4px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 20px;
+            }
+
+            .leaders-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .leader-card {
+                padding: 25px 20px;
+            }
+
+            .leader-img {
+                width: 140px;
+                height: 140px;
+            }
+
+            .leader-name {
+                font-size: 2rem;
+            }
+
+            .join-section h2 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                font-size: 1.3rem;
+                padding: 12px 25px;
+            }
+
+            .complaints-title {
+                font-size: 2rem;
+            }
+
+            .btn-send {
+                font-size: 1.4rem;
+                padding: 16px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="background-layer"></div>
+<div class="fog-overlay"></div>
+
+<div class="container">
+    <!-- توقيع المنظمة -->
+    <div class="org-signature">
+        <div class="signature-text">🕶️ NAMLESS</div>
+        <div class="signature-sub">⛓️ منظمة الزرافين ⛓️</div>
+    </div>
+
+    <!-- قسم الزرافين الأربعة -->
+    <div class="leaders-section">
+        <h2 class="section-title">👥 مجلس الزرافين الأعلى</h2>
+        <div class="leaders-grid">
+            <!-- كيرا -->
+            <div class="leader-card">
+                <div class="leader-img">
+                    <img src="https://i.postimg.cc/7h6rpWMd/photo-2026-04-11-20-45-14.jpg" alt="كيرا" onerror="this.src='https://via.placeholder.com/150/1e3a5f/a0b0c0?text=KIRA'">
+                </div>
+                <div class="leader-name">كيرا</div>
+                <div class="leader-title">الزراف المؤسس</div>
+                <div class="leader-desc">
+                    العقل المدبر. لا وجه له، ولا صوت. يحرك الخيوط من الظلام. وجوده افتراضي، لكن تأثيره مطلق.
+                </div>
+            </div>
+            <!-- يوهان -->
+            <div class="leader-card">
+                <div class="leader-img">
+                    <img src="https://i.postimg.cc/3xpQ5pmW/photo-2026-04-11-20-45-05.jpg" alt="يوهان" onerror="this.src='https://via.placeholder.com/150/1e3a5f/a0b0c0?text=YOHAN'">
+                </div>
+                <div class="leader-name">يوهان</div>
+                <div class="leader-title">الزراف المنفذ</div>
+                <div class="leader-desc">
+                    المنفذ الصامت. لا يخطئ هدفه أبدًا. يظهر حين يُستدعى، ويختفي كأنه لم يكن.
+                </div>
+            </div>
+            <!-- أوساراغي (بدون وصف) -->
+            <div class="leader-card">
+                <div class="leader-img">
+                    <img src="https://i.postimg.cc/8P2xH53Y/photo-2026-04-11-20-44-29.jpg" alt="أوساراغي" onerror="this.src='https://via.placeholder.com/150/1e3a5f/a0b0c0?text=OSARAGI'">
+                </div>
+                <div class="leader-name">أوساراغي</div>
+                <div class="leader-title">لا اعرف لزمتها لاكن تكملة عدد</div>
+            </div>
+            <!-- كرولو (بدون وصف) -->
+            <div class="leader-card">
+                <div class="leader-img">
+                    <img src="https://k.top4top.io/p_37599s7w11.jpg" alt="كرولو" onerror="this.src='https://via.placeholder.com/150/1e3a5f/a0b0c0?text=CHROLLO'">
+                </div>
+                <div class="leader-name">كرولو</div>
+                <div class="leader-title">اعتقد ممكن يكون منو فايدة</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- قسم الانضمام للمنظمة -->
+    <div class="join-section">
+        <h2>🔒 الانضمام إلى نامليس</h2>
+        <p>الأبواب مغلقة. لا توجد استمارات. إذا كنت مؤهلاً، فستجدنا.</p>
+        <div class="btn-group">
+            <a href="#" class="btn" id="joinBtn">سجل اهتمامك</a>
+            <a href="https://chat.whatsapp.com/DxKcWSZHtFc6CsLCx7u5OY?mode=gi_t" target="_blank" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> قناة الاتصال الرسمية
+            </a>
+        </div>
+    </div>
+
+    <!-- قناة البلاغات السرية -->
+    <div class="complaints-section">
+        <div class="complaints-title">
+            <span>📜</span> صندوق المعلومات <span>📜</span>
+        </div>
+        <div style="color:#b0b8c0; text-align:center; margin-bottom:30px; font-size:1.2rem;">كل ما يكتب هنا يصل مباشرة إلى كيرا.</div>
+        <div class="complaint-form">
+            <form id="complaintForm">
+                <input type="hidden" name="access_key" value="747bc0d8-d15d-44ae-a40b-7170869ddd90">
+                <input type="hidden" name="subject" value="معلومة سرية - نامليس">
+                <input type="checkbox" name="botcheck" style="display:none;">
+                <div class="form-group">
+                    <label>🕶️ هويتك (اختياري)</label>
+                    <input type="text" name="title" id="complaintTitle" placeholder="مثلاً: الظل، المتجول...">
+                </div>
+                <div class="form-group">
+                    <label>📝 محتوى سري</label>
+                    <textarea name="message" id="complaintText" placeholder="ضع معلوماتك هنا..." required></textarea>
+                </div>
+                <button type="submit" class="btn-send"><span>📨</span> إرسال إلى كيرا <span>📨</span></button>
+            </form>
+            <div id="formStatus"></div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <span>© 2026 منظمة نامليس - جميع الحقوق محفوظة للزرافين 👁️</span>
+    </div>
+</div>
+
+<!-- الصوت الغامض -->
+<audio id="bgMusic" loop>
+    <source src="https://g.top4top.io/m_3759wbign1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    (function(){
+        "use strict";
+        
+        // موسيقى
+        const music = document.getElementById('bgMusic');
+        music.volume = 0.2;
+        document.body.addEventListener('click', () => {
+            music.play().catch(()=>{});
+        }, { once: true });
+
+        // زر الانضمام
+        document.getElementById('joinBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('⛓️ تم تسجيل إشارتك. سيتم تقييمك.');
+        });
+
+        // إرسال الشكوى
+        const complaintForm = document.getElementById('complaintForm');
+        const formStatus = document.getElementById('formStatus');
+        
+        complaintForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            formStatus.textContent = '⏳ جاري الإرسال عبر قنوات آمنة...';
+            formStatus.style.color = '#a0b0c0';
+            
+            const formData = new FormData(complaintForm);
+            const msg = formData.get('message');
+            if (!msg || !msg.trim()) {
+                formStatus.textContent = '⚠️ لا يمكن إرسال معلومات فارغة.';
+                formStatus.style.color = '#c06060';
+                return;
+            }
+            if (!formData.get('title')?.trim()) {
+                formData.set('title', 'مصدر مجهول');
+            }
+            
+            try {
+                const res = await fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                if (data.success) {
+                    formStatus.textContent = '✅ تم الاستلام. سيتم التحقق من المعلومات.';
+                    formStatus.style.color = '#60a060';
+                    complaintForm.reset();
+                } else {
+                    throw new Error();
+                }
+            } catch {
+                formStatus.textContent = '❌ فشل الاتصال بالخادم الآمن.';
+                formStatus.style.color = '#60a060';
+            }
+        });
+    })();
+</script>
+</body>
+</html>
